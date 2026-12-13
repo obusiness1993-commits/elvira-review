@@ -536,6 +536,75 @@ h1 em{display:block;font-size:.81em;white-space:nowrap;line-height:1.04}
 }
 
 #cases article:first-child:before{background-size:cover;background-position:center 55%;top:-14%}
+/* Guided exercise */
+#method .split{gap:5%;align-items:center;padding-block:clamp(50px,5vw,85px)}
+#method h2,.outcome h2{font-size:clamp(45px,5.25vw,86px)}
+#method .stages{min-height:0;margin-top:32px}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:26px;border-block:1px solid var(--rule)}
+.choices button{position:relative;font-size:clamp(13px,1.08vw,17px);padding:16px 0;color:#e0e9dd;transition:color .3s}
+.choices button:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .4s var(--ease)}
+.choices button[aria-pressed=true],.choices button:hover,.forward{color:var(--gold)}
+.choices button[aria-pressed=true]:after{transform:scaleX(1)}
+.decisions{display:grid;isolation:isolate}
+.decisions>div{grid-area:1/1}
+.decisions>div[hidden]{display:block;visibility:hidden;pointer-events:none}
+.decisions>div:not([hidden]){animation:rise .52s var(--ease) both}
+.decisions h3{font:600 clamp(18px,1.45vw,23px)/1.3 Manrope;letter-spacing:-.03em}
+.decisions p{margin:14px 0 0;color:#e1e9df;max-width:52ch}
+.decisions .take{border-left:2px solid #dfc584;padding-left:16px;color:#ffebbe}
+#method .forward{margin-top:16px}
+.viewer{position:relative;isolation:isolate}
+.viewer:before{content:'';position:absolute;inset:0;background:repeating-radial-gradient(circle,#e0d59e22 0 1px,transparent 1px 14%),radial-gradient(ellipse,#69977345,transparent 68%);mask-image:radial-gradient(circle,black 45%,transparent 73%);z-index:-1}
+.legend{display:flex;justify-content:space-between;font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:#d9e4d7}
+.legend span+span{color:var(--gold)}
+.estimate{padding-top:18px;font-size:14px}
+.estimate label,.estimate div{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.estimate b{font-size:clamp(16px,1.25vw,22px);white-space:nowrap;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.estimate div{color:var(--gold)}
+.estimate div b{font-size:clamp(22px,2.2vw,34px)}
+.estimate input{width:100%;margin:0;accent-color:var(--gold);cursor:ew-resize;height:38px}
+.route{margin-top:32px;font-size:14px}
+.route a{display:flex;gap:16px;padding:13px 0;border-top:1px solid var(--rule);color:#586848}
+.route a span{flex:1;color:var(--ink)}
+.route a:hover span{text-decoration:underline}
+.curriculum p{max-width:64ch;margin:0 12px 18px 0;opacity:1;color:#384f44}
+.curriculum .skill{border-left:2px solid #a68b51;background:linear-gradient(100deg,#e4e9dc,transparent);padding:17px 20px;margin:22px 0 30px;color:var(--ink)}
+.skill b{display:block;color:#546542;font-size:11px;text-transform:uppercase;letter-spacing:.14em;margin-bottom:6px}
+.outcome{display:grid;grid-template-columns:1fr 1.15fr;gap:8%;border-top:1px solid var(--rule);padding-block:clamp(48px,6vw,90px)}
+.outcome p{max-width:60ch}
+.outcome p:first-child{margin:0;font:600 clamp(18px,1.4vw,23px)/1.5 Manrope;letter-spacing:-.02em}
+#plans{border-top:1px solid var(--rule)}
+@media(max-width:1080px){
+ .outcome{gap:5%}
+ .decisions p{font-size:15px}
+}
+@media(max-width:800px){
+ #method h2,.outcome h2{font-size:clamp(38px,9vw,62px)}
+ #method .split{gap:0}
+ #method .viewer{margin:24px auto 0;width:min(100%,480px)}
+ #method .scene{height:min(68vw,355px);animation:none}
+ .legend{font-size:10px;letter-spacing:.09em}
+ #method .spin{gap:14px}
+ #method .stages{margin-top:16px}
+ .choices{margin-bottom:18px}
+ .choices button{font-size:clamp(13px,3.55vw,16px);padding:13px 0}
+ .decisions p{line-height:1.52;margin-top:10px;max-width:none}
+ .estimate{font-size:13px}
+ .outcome{grid-template-columns:1fr;gap:24px}
+ .curriculum p{margin-right:0}
+ .curriculum .skill{padding:14px}
+}
+@media(max-width:355px){
+ .estimate{font-size:12px}
+ .estimate b{font-size:15px}
+ .estimate div b{font-size:19px}
+}
+.key{display:flex;justify-content:center;gap:1.3em;font-size:12px;visibility:hidden;margin-top:-5px;margin-bottom:8px}
+.viewer:has([data-step="3"]) .key{visibility:visible}
+.key span:before{content:'';display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;background:#b0d7b6}
+.key span:nth-child(2):before{background:#ffdc93}
+.key span:last-child:before{background:#fffcec}
+@media(max-width:800px){.key{font-size:11px}}
 </style></head>
 <body>
 <header><div class="wrap bar">
@@ -563,7 +632,7 @@ h1 em{display:block;font-size:.81em;white-space:nowrap;line-height:1.04}
 
   <div class="eyebrow">Курс-практикум · Живой формат</div>
   <h1>Х10 <em>на земле</em></h1>
-  <p>Вместе найдём ликвидные участки на муниципальных и банкротных торгах. Разберём, как купить землю ниже рынка и оценить прибыль от перепродажи.</p>
+  <p>Научитесь самостоятельно покупать землю ниже рынка на муниципальных и банкротных торгах. Вместе проверим участки и рассчитаем, до какой цены стоит торговаться.</p>
   <a class="byline" href="#author"><b>Эльвира Онилова</b><span>Практикующий эксперт<br>по земельным инвестициям</span></a>
   <div class="dates"><div><small>Старт группы</small>11 января 2027</div><div><small>Длительность</small>8 или 12 недель</div></div>
   <div class="actions"><a class="btn" href="#plans">Хочу на практикум <i>↓</i></a><a class="plain" href="#cases">Сделки Эльвиры <i>↗</i></a></div>
@@ -677,60 +746,118 @@ h1 em{display:block;font-size:.81em;white-space:nowrap;line-height:1.04}
   </div>
 </section>
 <section id="method" class="dark"><div class="wrap section split">
-<div><div class="eyebrow">Результат практикума</div><h2>От выбора лота<br> <em>до продажи</em></h2>
+<div><div class="eyebrow">Пробное занятие · Учебный лот</div>
+<h2>Сколько стоит<br> <em>этот участок?</em></h2>
 <div class="stages">
-<details open><summary>Выбрать участок</summary><p>Найдёте лот и сравните его с 3–5 похожими предложениями. На осмотре проверите подъезд, уклон и коммуникации.</p></details>
-<details><summary>Сверить границы</summary><p>Найдёте участок на карте НСПД, проверите его площадь и сравните границы с выпиской ЕГРН.</p></details>
-<details><summary>Проверить застройку</summary><p>Изучите вид разрешённого использования, ограничения и отступы. Выясните, поместится ли на участке ваш будущий дом.</p></details>
-<details><summary>Определить ставку</summary><p>Из ожидаемой цены продажи вычтете расходы, резерв на риски и желаемую прибыль. С этим лимитом пройдёте торги и составите план выкупа и перепродажи.</p></details>
+<div class="choices" role="group" aria-label="Этапы разбора участка">
+<button aria-pressed="true" aria-controls="lot0">Осмотр</button>
+<button aria-pressed="false" aria-controls="lot1">Границы</button>
+<button aria-pressed="false" aria-controls="lot2">Дом</button>
+<button aria-pressed="false" aria-controls="lot3">Ставка</button>
+</div>
+<div class="decisions" aria-live="polite">
+<div id="lot0">
+<h3>Стоит ли ехать на осмотр?</h3>
+<p>На торги выставили 9 соток у леса. На карте видна дорога, но есть ли с неё въезд? Если придётся укреплять грунт или делать подъезд, эти расходы уменьшат вашу ставку.</p>
+<p class="take">На практикуме вы получите чек-лист осмотра и научитесь замечать такие расходы ещё до торгов.</p>
+</div>
+<div id="lot1" hidden>
+<h3>Где заканчивается участок?</h3>
+<p>По выписке участок квадратный, 30 × 30 м. На модели золотой контур показывает его границы. Полоса между участком и дорогой в покупку не входит.</p>
+<p class="take">Вы научитесь сопоставлять карту НСПД с выпиской ЕГРН и проверять, через чью землю проходит въезд.</p>
+</div>
+<div id="lot2" hidden>
+<h3>Поместится ли дом?</h3>
+<p>Для примера отступим по 3 м от каждой границы. Остаётся квадрат 24 × 24 м. Дом 10 × 12 м помещается. А если через участок проходит охранная зона?</p>
+<p class="take">На занятии вы проверите местные правила застройки и ограничения конкретного участка до покупки.</p>
+</div>
+<div id="lot3" hidden>
+<h3>На какой ставке остановиться?</h3>
+<p>Из цены продажи вычтем расходы (450 тыс. ₽), резерв (150 тыс. ₽) и желаемую прибыль (600 тыс. ₽). Передвиньте ползунок и сравните ставки.</p>
+<div class="estimate">
+<label for="sale">Цена перепродажи <b id="resale">3 600 000 ₽</b></label>
+<input id="sale" type="range" min="2400000" max="4800000" step="50000" value="3600000">
+<div>Предел ставки <b id="cap">2 400 000 ₽</b></div>
+</div>
+</div>
+</div>
+<button class="forward plain">Сверить границы <i>→</i></button>
 </div></div>
-<div class="viewer"><div class="scene" role="img" aria-label="Объёмный макет участка с послойным разбором">
+<div class="viewer">
+<div class="legend"><span>Участок · 9 соток</span><span id="layer">01 / Рельеф</span></div><div class="scene" role="img" aria-label="Объёмный макет участка с послойным разбором">
 <div class="solid">
 <svg class="sheet cadastral" viewBox="0 0 360 360"><defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" stroke="#dcf5cc" opacity=".5" fill="none"/></pattern></defs>
 <rect width="360" height="360" fill="url(#grid)"/><path d="M0 64H360M0 304H360M57 0V360M298 0V360" stroke="#cdedce" fill="none"/>
 <path d="M57 64H298V304H57Z" stroke="#ffe595" fill="#eed679" fill-opacity=".2" stroke-width="3"/><g fill="#fff4b1"><circle cx="57" cy="64" r="5"/><circle cx="298" cy="64" r="5"/><circle cx="298" cy="304" r="5"/><circle cx="57" cy="304" r="5"/></g></svg>
-<svg class="sheet blueprint" viewBox="0 0 360 360"><g stroke="#fff9cd" fill="none"><path stroke-dasharray="6 4" d="M78 83H278V284H78Z"/><path stroke-width="5" fill="#f3edc5" fill-opacity=".26" d="M105 110H255V211H191V246H105Z"/><path stroke-width="3" d="M105 177H135 M152 177H191V110 M191 158H222 M238 158H255 M191 211V193 M146 177V246"/><path d="M105 96H255 M105 90V102 M255 90V102 M92 110V246 M86 110H98 M86 246H98"/></g></svg>
+<svg class="sheet blueprint" viewBox="0 0 360 360"><g stroke="#fff9cd" fill="none"><path stroke-dasharray="6 4" d="M81 88H274V280H81Z"/><path stroke-width="3" fill="#f3edc5" fill-opacity=".26" d="M137 136h80v96h-80Z"/>
+<path stroke-width="2" d="M137 125h80m-80 -5v10m80 -10v10M127 136v96m-5 -96h10m-10 96h10"/></g></svg>
 </div></div>
-<div class="spin"><button aria-label="Повернуть влево">↶</button><svg viewBox="0 0 56 40" width="50" height="38" role="img" aria-label="Вращение модели" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m28 4 11 6-11 6-11-6 11-6Zm-11 6v12l11 6 11-6V10M28 16v12"/><path d="M12 18C-6 26 9 35 28 35s34-9 16-17M23 31l5 4-5 4"/></svg><button aria-label="Повернуть вправо">↷</button></div></div></div></section>
+<div class="key" aria-hidden="true"><span>Вычеты</span><span>Ставка</span><span>Продажа</span></div><div class="spin"><button aria-label="Повернуть влево">↶</button><svg viewBox="0 0 56 40" width="50" height="38" role="img" aria-label="Вращение модели" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m28 4 11 6-11 6-11-6 11-6Zm-11 6v12l11 6 11-6V10M28 16v12"/><path d="M12 18C-6 26 9 35 28 35s34-9 16-17M23 31l5 4-5 4"/></svg><button aria-label="Повернуть вправо">↷</button></div></div></div></section>
 
 <section class="wrap section split" id="program">
 <div><div class="eyebrow">12 модулей</div><h2>Программа <em>практикума</em></h2>
-<p>Вместе пройдём муниципальные торги. На продвинутом тарифе добавим банкротные торги и способы повысить стоимость земли.</p>
+<p>Каждую неделю вы решаете задачу на примере конкретного участка. Я показываю, как проверяю лот, а затем мы разбираем ваши расчёты и решения.</p>
+<div class="route"><a href="#municipal">01–08 <span>Муниципальные торги</span> ↓</a><a href="#bankruptcy">09–12 <span>Банкротные торги и рост стоимости</span> ↓</a></div>
 <a class="plain" href="#plans">Сравнить тарифы <i>↓</i></a></div>
 <div class="curriculum">
-<small>Оба тарифа · Модули 1–8</small>
+<small id="municipal">Оба тарифа · Модули 1–8</small>
 <details open><summary>Подготовка к муниципальным торгам</summary>
-<p>Разберём виды и формы торгов, основные законы и распространённые заблуждения. Сравним участие от своего имени, как ИП и от организации.</p>
-<p>Настроите усиленную квалифицированную электронную подпись, зарегистрируетесь на площадках и найдёте первые лоты.</p></details>
-<details><summary>Как устроены муниципальные торги</summary>
-<p>Откроем ГИС «Торги», разберём этапы и статусы процедуры, карточку лота и комплект документов для каждого типа участника.</p>
-<p>Сможете оценить условия сделки и варианты выкупа земли из аренды по таблице региональных ставок.</p></details>
-<details><summary>Основы земельного дела</summary>
-<p>Сопоставим кадастровую карту НСПД, выписку ЕГРН, правила застройки, генплан и градостроительный план участка. Разберём категории земли, разрешённое использование и зоны с особыми условиями.</p>
-<p>Определите, что можно построить и какие ограничения критичны для проекта. Покажу, как использовать ИИ при анализе документов.</p></details>
-<details><summary>Осмотр участка</summary>
-<p>Сначала изучим карты и рельеф. Проверим уклон, овраги, подъезд, близость свалок и промышленных объектов.</p>
-<p>Получите чек-лист для выезда и разберётесь, как организовать дистанционный осмотр.</p></details>
-<details><summary>Практика отбора лотов</summary>
-<p>В прямом эфире сравним несколько участков. В авторской таблице анализа лотов посчитаем полные расходы, возможную прибыль и срок продажи. Выберете объекты для дальнейшей проверки.</p></details>
-<details><summary>Заявка и участие в аукционе</summary>
-<p>Разберём внесение и возврат задатка, подачу заявки за себя и представительство другого участника. Покажу свои стратегии на аукционе и порядок действий при победе и проигрыше.</p></details>
-<details><summary>Аренда и выкуп земли</summary>
-<p>Пройдём путь от договора аренды до покупки участка. Разберём варианты со строительством дома и без него, заявление о льготном выкупе, договор купли-продажи и возврат остатка арендной платы.</p>
-<p>Рассмотрим уведомление о начале строительства через Госуслуги и заявку на подключение электричества в «Россети».</p></details>
+<p>Сравним виды и формы торгов, разберём основные законы и частые заблуждения новичков. Обсудим, когда участвовать как физическое лицо, ИП или от имени организации.</p>
+<p>Найдём первые лоты, выберем электронные площадки, получим и настроим усиленную квалифицированную электронную подпись.</p>
+<p class="skill"><b>Ваш результат</b>Вы зарегистрируетесь на нужных площадках и сможете самостоятельно найти торги по своим критериям.</p></details>
+<details><summary>Как читать карточку лота в ГИС «Торги»</summary>
+<p>По извещению определим, что выставлено на торги — земля или право аренды. Разберём статусы процедуры, сроки подачи заявок и требования к документам для физлиц, ИП и организаций.</p>
+<p>Сравним варианты выкупа после аренды. Посмотрим по таблице региональных ставок, как место покупки влияет на будущие расходы.</p>
+<p class="skill"><b>Ваш результат</b>Сможете составить список документов и заранее увидеть условия, из-за которых от лота лучше отказаться.</p></details>
+<details><summary>Что разрешено строить на участке</summary>
+<p>Сверим категорию земли, вид разрешённого использования и ограничения в выписке ЕГРН с картой НСПД. Откроем генплан, правила землепользования и застройки и градостроительный план участка.</p>
+<p>Разберём зоны с особыми условиями использования территории. Покажу, как искать нужные пункты в документах с помощью ИИ и проверять выводы по первоисточнику.</p>
+<p class="skill"><b>Ваш результат</b>Выясните, подходит ли участок под вашу задачу, какие препятствия можно устранить и какие делают проект невозможным.</p></details>
+<details><summary>Осмотр участка на месте и дистанционно</summary>
+<p>Ещё до выезда проверим рельеф, уклон, овраги и подъездные пути. По картам выясним, есть ли поблизости свалки, производства или другие объекты, которые могут отпугнуть покупателя.</p>
+<p>Разберём, что проверить лично и какие фото и видео запросить, если участок находится в другом регионе.</p>
+<p class="skill"><b>Ваш результат</b>У вас останется чек-лист осмотра. Сможете заметить скрытые недостатки и учесть затраты на подготовку земли.</p></details>
+<details><summary>Практика отбора лотов и расчёта прибыли</summary>
+<p>В прямом эфире откроем торговые площадки и сравним несколько участков с похожими предложениями на рынке. Обсудим, кто может купить каждый участок и как быстро он может продаться.</p>
+<p>В моей таблице анализа лотов посчитаем затраты и возможную прибыль. Проверим, что останется от неё, если покупатель попросит скидку.</p>
+<p class="skill"><b>Ваш результат</b>У вас останется таблица с расчётами. Вы сможете использовать её для новых лотов и отсеивать те, в которых расходы съедают прибыль.</p></details>
+<details><summary>Заявка, задаток и стратегия на аукционе</summary>
+<p>Разберём, как внести и вернуть задаток, подать заявку от своего имени или представлять другого участника. Отдельно пройдём оформление лота при работе с клиентом.</p>
+<p>На примерах своих сделок покажу, как действую при конкуренции, когда прекращаю повышать ставку и что делаю после объявления результатов.</p>
+<p class="skill"><b>Ваш результат</b>Сможете подготовить заявку, определить предел ставки и спланировать действия при победе и при проигрыше.</p></details>
+<details><summary>Как выкупить землю из аренды</summary>
+<p>Сравним варианты выкупа со строительством дома и без него. Прочитаем договор аренды, разберём уведомление о начале строительства через Госуслуги и заявку в «Россети» на подключение электричества.</p>
+<p>Посмотрим, когда возможен льготный выкуп земли под домом, как обратиться в администрацию, заключить договор купли-продажи и выяснить, можно ли вернуть остаток арендной платы.</p>
+<p class="skill"><b>Ваш результат</b>Составите последовательный план выкупа и сможете оценить, сколько обойдётся переход от аренды к собственности.</p></details>
 <details><summary>Практика на муниципальных торгах</summary>
-<p>Возьмём учебный или ранее выбранный лот. Под моим сопровождением пройдёте процедуру от подготовки заявки до подведения итогов и разберёте каждое решение.</p></details>
-<small>Продвинутый тариф · Модули 9–12</small>
+<p>Вместе пройдём все этапы торгов в прямом эфире. Можно взять учебный лот или один из участков, которые вы отобрали на предыдущих занятиях.</p>
+<p>Вы проверите условия, подготовите заявку и определите максимальную цену. Я буду рядом на каждом этапе, от первых действий на площадке до разбора итогового протокола.</p>
+<p class="skill"><b>Ваш результат</b>Пройдёте первую процедуру с моей поддержкой и сможете повторить её самостоятельно. На учебном лоте можно потренироваться без покупки земли.</p></details>
+<small id="bankruptcy">Продвинутый тариф · Модули 9–12</small>
 <details><summary>Банкротные торги и поиск объектов</summary>
-<p>Сравним аукцион и публичное предложение, изучим правила продажи имущества должника. Найдём объявления на федеральных ресурсах, в агрегаторах и на отдельных площадках.</p>
-<p>Пройдёте аккредитацию и узнаете, как запросить документы у организатора.</p></details>
+<p>Сравним покупку у собственника и продажу имущества должника. Изучим правила аукциона и публичного предложения, разберём, как найти условия продажи в сообщении о торгах.</p>
+<p>Пройдём регистрацию и аккредитацию на электронных площадках. Поищем землю на федеральных ресурсах, в агрегаторах и на специализированных сайтах. Найдём контакты организатора и составим запрос документов.</p>
+<p class="skill"><b>Ваш результат</b>Сможете искать лоты за пределами агрегаторов и запрашивать недостающие сведения напрямую у организатора.</p></details>
 <details><summary>От заявки до оформления земли</summary>
-<p>Рассчитаем предельную цену, выберем стратегию и проверим участок. Разберём заявку и возврат задатка, действия при любом исходе торгов, регистрацию прав и снятие обременений.</p></details>
-<details><summary>Практика на банкротных торгах</summary>
-<p>В эфире отберём лоты, проверим документы и оценим риски каждого объекта. Заполните таблицу и сможете объяснить, за какие участки стоит торговаться и до какой цены.</p></details>
+<p>Разберём, как выбрать момент подачи заявки на публичном предложении и определить предел цены на аукционе. Покажу свои стратегии участия и риски, которые новички часто упускают при проверке земли.</p>
+<p>Пройдём внесение задатка и подачу заявки. Для случая проигрыша разберём возврат денег. Для победы — договор, оформление права собственности и порядок работы с обременениями.</p>
+<p class="skill"><b>Ваш результат</b>Сможете выбрать стратегию под формат торгов и заранее проверить, какие действия и расходы потребуются после победы.</p></details>
+<details><summary>Практика анализа банкротных лотов</summary>
+<p>В прямом эфире отберём несколько объектов, изучим документы и отметим риски каждого участка в авторской таблице. Проверим, какие сведения ещё нужно получить у организатора.</p>
+<p>Сопоставим цену покупки, возможные затраты на снятие обременений и ожидаемую цену продажи. Обсудим, в каких случаях даже большая скидка не оправдывает риск.</p>
+<p class="skill"><b>Ваш результат</b>По каждому разобранному лоту сможете обосновать решение — участвовать до определённой цены, запросить документы или отказаться.</p></details>
 <details><summary>Как повысить стоимость участка</summary>
-<p>Разберём перераспределение границ, прирезку и межевание. Научитесь готовить схемы в НСПД и определять, куда подать документы для изменения вида разрешённого использования.</p></details>
+<p>На карте НСПД разберём, как подготовить схему участка. Рассмотрим перераспределение границ, присоединение соседней земли и межевание. Обсудим, когда изменение формы участка может сделать его удобнее для застройки.</p>
+<p>Проверим, какие виды разрешённого использования возможны для выбранной земли. Разберём, как подготовить документы для изменения вида использования и куда их подать.</p>
+<p class="skill"><b>Ваш результат</b>Сможете оценить потенциал участка ещё до покупки и выбрать, какие изменения стоит проработать, чтобы повысить его рыночную стоимость.</p></details>
 </div></section>
+<section class="wrap outcome" aria-labelledby="outcome-title">
+<div><div class="eyebrow">Итог практикума</div>
+<h2 id="outcome-title">Покупать землю <em>самостоятельно</em></h2></div>
+<div><p>Вы научитесь покупать участки на торгах со значительным дисконтом к рынку. Сможете сами проверить землю, рассчитать ставку и подать заявку, не оплачивая сопровождение посредника на каждой сделке.</p>
+<p>Для следующей сделки у вас будут чек-лист осмотра и моя таблица анализа лотов. С их помощью вы оцените, сколько денег потребуется, когда их можно вернуть и за счёт чего сделка может увеличить ваш капитал.</p>
+<p>На продвинутом тарифе вы также научитесь оценивать, как изменение границ или разрешённого использования может повысить стоимость земли.</p></div>
+</section>
 <section class="wrap section" id="plans">
 <div class="eyebrow">Старт 11 января 2027 года</div><h2>Тарифы <em>практикума</em></h2>
 <p>Оба тарифа Эльвира ведёт вживую. Выберите программу по типу торгов, в которых хотите участвовать.</p>
@@ -870,7 +997,7 @@ author.addEventListener('pointermove', event => {
 author.addEventListener('pointerleave', () => shiftPortrait(0, 0));
 reduce.addEventListener('change', () => shiftPortrait(0, 0));
 
-const solid=one('.solid'),scene=one('.scene'),stages=all('.stages details');
+const solid=one('.solid'),scene=one('.scene'),stages=all('.choices button');
 let angle=-36,goal=angle,raf=0,last=0;
 function rotate(time){
  const f=1-Math.exp(-Math.min((time-last)||16,48)/105);
@@ -885,16 +1012,34 @@ let drag=null;
 scene.onpointerdown=e=>{drag=e.clientX;scene.setPointerCapture(e.pointerId)};
 scene.onpointermove=e=>{if(drag!==null){turn((e.clientX-drag)*.48);drag=e.clientX}};
 scene.onlostpointercapture=scene.onpointercancel=()=>{drag=null};
-function selectStep(i){
- stages.forEach((d,j)=>d.open=j===i);
- solid.dataset.step=i;turn(-8);
- if(innerWidth<=800 && scene.getBoundingClientRect().top<40){
-  one('.viewer').scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});
- }
+const layerNames=['Рельеф','Границы','Застройка','Расчёт'];
+const nextLabels=['Сверить границы','Примерить дом','Рассчитать ставку','Начать заново'];
+const sale=one('#sale');
+function estimate(){
+ const price=Number(sale.value);
+ const money=n=>n.toLocaleString('ru-RU')+' ₽';
+ one('#resale').textContent=money(price);
+ sale.setAttribute('aria-valuetext',money(price));
+ one('#cap').textContent=money(price-450000-150000-600000);
 }
-stages.forEach((el,i)=>el.querySelector('summary').onclick=e=>{
- e.preventDefault();if(!el.open)selectStep(i);
-});
+sale.oninput=()=>{estimate();turn(0)};estimate();
+function selectStep(i){
+ stages.forEach((b,j)=>{
+  b.setAttribute('aria-pressed',String(j===i));
+  one('#lot'+j).hidden=j!==i;
+ });
+ one('.forward').firstChild.nodeValue=nextLabels[i]+' ';
+ one('#layer').textContent='0'+(i+1)+' / '+layerNames[i];
+ solid.dataset.step=i;turn(-8);
+}
+stages.forEach((el,i)=>el.onclick=()=>{if(+solid.dataset.step!==i)selectStep(i)});
+one('.forward').onclick=()=>{
+ const next=(Number(solid.dataset.step)+1)%4;
+ if(!next){sale.value=sale.defaultValue;estimate()}
+ selectStep(next);
+ if(innerWidth<=800 && scene.getBoundingClientRect().top<40)
+  one('.viewer').scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});
+};
 solid.dataset.step=0;
 // Bake the terrain once. The browser composites its faces during rotation.
 function terrain(){
@@ -968,11 +1113,39 @@ refreshPrices();
 // Orthographic projection. Each texture is created once, then reused.
 const surface=document.createElement('canvas'),ctx=surface.getContext('2d');
 const maps=[null],depth=[0,0,0,0];
+// Paint a few evergreen silhouettes once and place them in depth order on each frame.
+const grove=[],firs=[];
+function plant(){
+ let seed=127;
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ for(let i=0;i<5;i++){
+  const tree=document.createElement('canvas');tree.width=100;tree.height=180;
+  const g=tree.getContext('2d');
+  g.fillStyle='#594534';g.fillRect(46,114,8,66);
+  for(let k=9;k>=0;k--){
+   const y=8+13*k,w=10+k*4;
+   const shade=g.createLinearGradient(50-w,y,50+w,y);
+   shade.addColorStop(0,['#abc35c','#88a857','#bbbd6b','#71954e','#abc87c'][i]);
+   shade.addColorStop(.52,'#395f39');shade.addColorStop(1,'#0e382d');
+   g.fillStyle=shade;g.beginPath();g.moveTo(50,y-6);
+   for(let j=0;j<=32;j++){
+    const t=j/16-1;
+    g.lineTo(50+w*t,y+18+(1-t*t)*8+rand()*11);
+   }
+   g.fill();
+  }
+  firs.push(tree);
+ }
+ for(let i=0;i<150;i++){
+  const edge=i%3,offset=.367+rand()*.106,d=rand()*.82-.45;
+  grove.push([edge===0?d:edge===1?offset:-offset,edge===0?-offset:d,.052+rand()*.078,i%5]);
+ }
+}
 let initialized=false;
 function initModel(){
  if(initialized)return;
  initialized=true;
- maps[0]=terrain();
+ maps[0]=terrain();plant();
  for(const svg of all('svg.sheet')){
   const img=new Image();
   img.onload=()=>turn(0);
@@ -1003,7 +1176,7 @@ function advance(dt){
 function render(){
  if(!initialized||!scene.clientWidth)return;
  const W=surface.width,H=surface.height;
- const u=Math.min(W*.636,H*.66),a=angle*Math.PI/180;
+ const u=Math.min(W*.636,H*(.85-.09*depth[2]-.10*depth[3])),a=angle*Math.PI/180;
  const c=Math.cos(a),s=Math.sin(a),slope=.54;
  const center=H*.49+u*(depth[1]+depth[2]+depth[3])*.065;
  ctx.resetTransform();ctx.clearRect(0,0,W,H);
@@ -1039,16 +1212,53 @@ function render(){
   if(i===0||(i<3&&maps[i].naturalWidth))ctx.drawImage(maps[i],-.5,-.5,1,1);
   ctx.strokeStyle=i?'#efdda9':'#bdc684';ctx.lineWidth=.003;
   ctx.strokeRect(-.5,-.5,1,1);ctx.restore();
+  if(!i){
+   const trees=grove.map(([x,y,h,k])=>[...project(x,y,0),h,k]).sort((a,b)=>a[1]-b[1]);
+   ctx.fillStyle='#0c281e61';
+   for(const [x,y,h] of trees){
+    ctx.beginPath();ctx.ellipse(x+h*.18,y,h*.33,h*.097,.15,0,Math.PI*2);ctx.fill();
+   }
+   for(const [x,y,h,k] of trees)ctx.drawImage(firs[k],x-h*.28,y-h,h*.56,h);
+   const tips=[[-.342,-.322],[.328,-.322],[.328,.344],[-.342,.344]];
+   ctx.lineWidth=.004;ctx.strokeStyle='#ffed9f';ctx.fillStyle='#ffe494';
+   for(const [x,y] of tips){
+    ctx.beginPath();ctx.moveTo(...project(x,y,0));ctx.lineTo(...project(x,y,.044));ctx.stroke();
+    ctx.beginPath();ctx.arc(...project(x,y,.044),.009,0,Math.PI*2);ctx.fill();
+   }
+  }
+  if(i===2 && depth[3]<1){
+   // The footprint is 10 x 12 m on the 30 m square.
+   ctx.globalAlpha=f*(1-depth[3]);
+   const w=40/360,h=48/360,roof=z+.074*f,peak=roof+.049*f;
+   ctx.save();ctx.translate(-3/360*c-4/360*s,(-3*s+4*c)/360*slope);
+   block(-w,-h,2*w,2*h,roof,z,['#eadabe','#c39c68']);
+   const sy=c>0?h:-h, sx=s>0?w:-w;
+   for(let k=-1;k<=1;k++){
+    side(k*.067-.024,sy,.048,0,z+.061*f,z+.008*f,'#284744');
+    side(sx,k*.081-.027,0,.054,z+.061*f,z+.008*f,'#284744');
+   }
+   function face(points,fill){
+    ctx.beginPath();
+    for(const pt of points)ctx.lineTo(...project(...pt));
+    ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+    ctx.strokeStyle='#f9e3ac';ctx.lineWidth=.002;ctx.stroke();
+   }
+   face([[-w,sy,roof],[0,sy,peak],[w,sy,roof]],'#e4c990');
+   for(const x of [-sx,sx])face([[0,-h,peak],[x,-h,roof],[x,h,roof],[0,h,peak]],x>0?'#344e46':'#678379');
+   ctx.restore();ctx.globalAlpha=1;
+  }
   if(i===3){
    ctx.globalAlpha=f;
    // Even end-on, the gap projects to (.375 - .105) * .54 = .1458.
    // Keep the tallest column below it, and draw far to near.
    const spacing=.375,width=.105;
+   const values=[1200000,Number(sale.value)-1200000,Number(sale.value)];
+   const palette=[['#769e89','#486f5d','#b0d7b6'],['#c1a269','#897042','#ffdc93'],['#dedbba','#96977c','#fffcec']];
    for(const j of (s<0?[2,1,0]:[0,1,2])){
-    const x=(j-1)*spacing-width/2, y=-width/2, t=z+(.048+j*.038)*f;
-    block(x,y,width,width,t,z,['#c1a269','#897042']);
+    const x=(j-1)*spacing-width/2, y=-width/2, t=z+(.124*values[j]/4800000)*f;
+    block(x,y,width,width,t,z,palette[j]);
     ctx.save();ctx.transform(c,s*slope,-s,c*slope,0,-t);
-    ctx.fillStyle='#ffebb3';ctx.fillRect(x,y,width,width);ctx.restore();
+    ctx.fillStyle=palette[j][2];ctx.fillRect(x,y,width,width);ctx.restore();
    }
    ctx.globalAlpha=1;
   }
