@@ -94,14 +94,11 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:'+';font:300 28px/1 Manrope;margin-left:auto;transition:transform .35s}
 [open] summary:after{transform:rotate(45deg)}
 details p{margin:0 36px 26px 0;opacity:.86}
-#program>div,#method .stages{counter-reset:step}
-#program summary:before,.stages summary:before{counter-increment:step;content:counter(step,decimal-leading-zero);font:600 12px Manrope;opacity:.7}
 .audience h3{font-size:clamp(30px,2.6vw,48px)}
 .audience p{margin-top:12px}
 .audience p:not(:last-child){margin-bottom:32px}
 #program,#faq{border-top:1px solid var(--rule)}
 .split .plain{margin-top:32px}
-#program>div:first-child{position:sticky;top:118px;align-self:start}
 #author{overflow:hidden;background:linear-gradient(120deg,#49644a,#102f26 60%)}
 .portrait{position:relative;isolation:isolate}
 .portrait .photo{position:absolute;bottom:0;height:95%;width:100%;object-fit:contain;object-position:center bottom}
@@ -174,7 +171,6 @@ article h3{font-size:33px}
 article small{font-size:10px}
 dl{margin-top:22px}
 .split,.plans{gap:34px}
-#program>div:first-child{position:static}
 .plans{margin-top:30px;gap:14px}
 .plans>div{padding:32px 22px}
 .plans h3{font-size:clamp(33px,8.5vw,47px)}
@@ -321,9 +317,6 @@ h1 em{display:block;font-size:.81em;white-space:nowrap;line-height:1.04}
 .roles>div{border-top:1px solid #aeb9a1;padding-top:25px}
 .roles h3{font-size:clamp(30px,2.35vw,41px)}
 .roles p{margin-top:14px;font-size:15px;max-width:37ch}
-.curriculum small{display:block;padding:18px 0;color:#52684f}
-.curriculum small:not(:first-child){margin-top:30px}
-#program h2 em{display:block}
 .plans .price{margin-top:auto;margin-bottom:28px;display:flex;gap:10px;flex-direction:column}
 .price strong{margin:0;display:block}
 .price>div{display:none}
@@ -563,13 +556,6 @@ h1 em{display:block;font-size:.81em;white-space:nowrap;line-height:1.04}
 .estimate div{color:var(--gold)}
 .estimate div b{font-size:clamp(22px,2.2vw,34px)}
 .estimate input{width:100%;margin:0;accent-color:var(--gold);cursor:ew-resize;height:38px}
-.route{margin-top:32px;font-size:14px}
-.route a{display:flex;gap:16px;padding:13px 0;border-top:1px solid var(--rule);color:#586848}
-.route a span{flex:1;color:var(--ink)}
-.route a:hover span{text-decoration:underline}
-.curriculum p{max-width:64ch;margin:0 12px 18px 0;opacity:1;color:#384f44}
-.curriculum .skill{border-left:2px solid #a68b51;background:linear-gradient(100deg,#e4e9dc,transparent);padding:17px 20px;margin:22px 0 30px;color:var(--ink)}
-.skill b{display:block;color:#546542;font-size:11px;text-transform:uppercase;letter-spacing:.14em;margin-bottom:6px}
 .outcome{display:grid;grid-template-columns:1fr 1.15fr;gap:8%;border-top:1px solid var(--rule);padding-block:clamp(48px,6vw,90px)}
 .outcome p{max-width:60ch}
 .outcome p:first-child{margin:0;font:600 clamp(18px,1.4vw,23px)/1.5 Manrope;letter-spacing:-.02em}
@@ -591,8 +577,6 @@ h1 em{display:block;font-size:.81em;white-space:nowrap;line-height:1.04}
  .decisions p{line-height:1.52;margin-top:10px;max-width:none}
  .estimate{font-size:13px}
  .outcome{grid-template-columns:1fr;gap:24px}
- .curriculum p{margin-right:0}
- .curriculum .skill{padding:14px}
 }
 @media(max-width:355px){
  .estimate{font-size:12px}
@@ -605,6 +589,129 @@ h1 em{display:block;font-size:.81em;white-space:nowrap;line-height:1.04}
 .key span:nth-child(2):before{background:#ffdc93}
 .key span:last-child:before{background:#fffcec}
 @media(max-width:800px){.key{font-size:11px}}
+/* Illustrated syllabus */
+#program{padding-top:clamp(54px,5vw,86px)}
+.book-head,.book-nav,.contents-top,.index-btn,.page-next,.ruler,.index-list button{display:flex;align-items:center}
+.book-head,.book-nav,.contents-top,.ruler{justify-content:space-between}
+.book-head h2{font-size:clamp(50px,5.6vw,92px)}
+.index-btn,.page-back,.contents-top button{border:1px solid #14352950;border-radius:32px;font-size:14px;font-weight:700}
+.index-btn{padding:14px 22px;gap:12px;white-space:nowrap}
+.book-intro{max-width:76ch;color:#495f50;margin:22px 0 34px}
+.journal{display:grid;grid-template-columns:42% 1fr;overflow:hidden;border-radius:24px;box-shadow:0 12px 42px -18px #28391b26;background:#fffef9;border:1px solid #24483212;scroll-margin-top:12px;touch-action:pan-y pinch-zoom}
+.plate{display:grid;grid-template-rows:auto 1fr auto;align-items:center;color:#edd79d;position:relative;background:radial-gradient(ellipse at 50% 46%,#3f6246,#14382d 60%,#0b2b21);isolation:isolate;overflow:hidden;padding:32px 0}
+.plate:before{content:'';position:absolute;inset:0;background:linear-gradient(#ffebae0f 1px,transparent 1px),linear-gradient(90deg,#ffebae0f 1px,transparent 1px);background-size:35px 35px;mask-image:radial-gradient(ellipse,#0008,black 56%,transparent 93%);z-index:-1}
+.plate:after{content:'';position:absolute;inset:12px;border:1px solid #f5da9330;border-radius:15px;pointer-events:none}
+.edition{font-size:13px;letter-spacing:.08em;padding:0 9%}
+.edition span{font:500 clamp(42px,4.2vw,66px)/1 Cormorant;letter-spacing:-.05em}
+.plate-title{text-align:center;font:italic 500 clamp(27px,2.4vw,42px)/1.2 Cormorant;padding-bottom:7px;letter-spacing:-.015em}
+.atlas{display:block;width:100%;height:auto;overflow:visible}
+.atlas .sketch{display:none}
+.atlas .sketch.current{display:block}
+.paper{padding:clamp(26px,3vw,54px) clamp(28px,3.8vw,64px) 28px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.curriculum{display:grid}
+.leaf{grid-area:1/1}
+.leaf[hidden]{display:block;visibility:hidden;pointer-events:none}
+.leaf small,.index-list small{display:block;color:#716039;font-size:11px;letter-spacing:.14em}
+.leaf h3{margin:14px 0 21px;font-size:clamp(37px,3.35vw,56px);line-height:1;letter-spacing:-.033em}
+.leaf p{margin:12px 0 0;max-width:none;line-height:1.55;color:#354b41}
+.leaf .skill{border-top:1px solid #d5dacd;margin-top:22px;padding-top:16px;color:#143a2b}
+.skill b{display:flex;align-items:center;gap:8px;font-size:11px;text-transform:uppercase;letter-spacing:.15em;margin-bottom:6px;color:#586748}
+.skill b:before{content:'';display:block;width:12px;height:6px;border:solid #947437;border-width:0 0 2px 2px;transform:rotate(-45deg) translateY(-2px)}
+.book-nav{gap:10px;margin-top:24px}
+.page-next{gap:18px;padding:12px 24px;font-size:14px;border-radius:40px;color:#fff;background:var(--ink);font-weight:700}
+.book-nav .compare{padding:14px 22px}
+.book-nav [hidden]{display:none}
+.page-back,.contents-top button{width:46px;height:46px;font:400 23px/1 Arial}
+.page-back:disabled{opacity:.33;cursor:default}
+.ruler{position:relative;isolation:isolate;margin:22px 0 0}
+.ruler:before{content:'';background:#c9cdbf;height:1px;position:absolute;inset:50% 12px auto;z-index:-1}
+.ruler button{height:44px;width:44px;border-radius:50%;font-size:14px;background:var(--paper);font-weight:700;transition:background .28s,color .28s}
+.ruler [aria-current],.index-list [aria-current]{background:var(--ink);color:var(--paper)}
+.index-list [aria-current] span{color:var(--gold)}
+#contents{padding:0 32px 22px;width:min(92%,660px);max-height:85svh;color:var(--ink);background:var(--paper);border:0;border-radius:22px;overscroll-behavior:contain}
+#contents::backdrop{background:#031c16ab;backdrop-filter:blur(4px)}
+body:has(#contents[open]){overflow:hidden}
+.contents-top{position:sticky;top:0;padding:24px 0 14px;background:var(--paper)}
+.contents-top h3{font-size:38px}
+.index-list small{padding:16px 0 8px}
+.index-list button{padding:11px 12px;text-align:left;gap:16px;font-size:15px;border-top:1px solid var(--rule);width:100%;min-height:44px}
+.index-list span{font-size:12px;color:#716039}
+@media(hover:hover){
+ .ruler button:not([aria-current]):hover,.index-list button:not([aria-current]):hover,.index-btn:hover,.page-back:enabled:hover,.contents-top button:hover{background:#e2e8d9}
+ .page-next:hover{background:#28563e}
+ .page-next:hover i{transform:translateX(5px)}
+}
+@keyframes draft{from{stroke-dashoffset:650}to{stroke-dashoffset:0}}
+@keyframes setDown{from{opacity:0;transform:translateY(-13px)}to{opacity:1;transform:none}}
+@keyframes turnLeaf{from{opacity:0;transform:translateX(var(--from,18px))}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .journal.seen .sketch.current{animation:rise .52s var(--ease) both}
+ .journal.seen .current .ink-line{stroke-width:2.4;stroke-dasharray:650;animation:draft 1.45s var(--ease) both}
+ .journal.seen .current .build-up{animation:setDown .62s var(--ease) .16s backwards}
+ .journal.seen .leaf:not([hidden])>*{animation:turnLeaf .44s var(--ease) both}
+ .journal.seen .leaf:not([hidden]) p{animation-delay:.06s}
+ .journal.seen .leaf:not([hidden]) .skill{animation-delay:.11s}
+}
+@media(min-width:801px) and (max-width:1050px){
+ .journal{grid-template-columns:36% 1fr}
+ .leaf p{font-size:15px}
+ .plate-title{font-size:25px}
+}
+@media(max-width:800px){
+ .book-head{gap:8px}
+ .book-head h2{font-size:clamp(35px,8.8vw,50px)}
+ .book-head em{display:block}
+ .index-btn{padding:11px 14px;font-size:12px;gap:7px}
+ .index-btn svg{width:15px}
+ .book-intro{font-size:14px;margin:16px 0 22px}
+ .journal{grid-template-columns:1fr;border-radius:17px}
+ .plate{display:block;height:clamp(166px,50vw,260px);padding:0}
+ .plate:after{inset:7px;border-radius:11px}
+ .edition,.plate-title{position:absolute;left:6%;padding:0}
+ .edition{top:12%;font-size:10px}
+ .edition span{font-size:34px}
+ .plate-title{bottom:13%;font-size:clamp(20px,5vw,32px);width:31%;line-height:1.04;text-align:left}
+ .atlas{position:absolute;right:0;top:50%;transform:translateY(-50%);height:97%;width:68%}
+ .paper{padding:22px clamp(16px,5vw,35px)}
+ .leaf h3{font-size:clamp(30px,7.9vw,40px);margin:12px 0 16px}
+ .leaf p{font-size:15px;line-height:1.5}
+ .leaf small,.skill b{font-size:10px;letter-spacing:.09em}
+ .leaf .skill{margin-top:16px;padding-top:12px}
+ .page-next,.book-nav .compare{font-size:13px;padding:12px 17px;gap:10px;min-height:44px}
+ .page-back{width:43px;height:43px;flex-shrink:0}
+ .ruler{margin-top:12px}
+ .ruler button{width:8.33%;height:42px;border-radius:9px;font-size:12px}
+ .ruler:before{display:none}
+ #contents{padding:0 16px 16px}
+ .index-list button{font-size:14px;gap:10px}
+}
+@media(max-width:365px){
+ .index-btn svg{display:none}
+ .index-btn{padding:12px 9px}
+ .book-head h2{font-size:31px}
+ .leaf p{font-size:14px}
+ .plate-title{font-size:18px}
+ .page-next{font-size:12px}
+}
+@media print{
+ .journal,.curriculum{display:block}
+ .leaf[hidden]{visibility:visible}
+ .leaf{break-inside:avoid;margin-bottom:20px}
+ .ruler,.book-nav,.index-btn,.plate{display:none}
+}
+.quick-pages{display:none}
+.edition span{font:500 clamp(31px,2.6vw,43px)/1 Manrope;letter-spacing:-.045em}
+@media(max-width:800px){
+ .leaf[hidden]{display:none}
+ .quick-pages{display:flex;position:absolute;left:4%;top:46%;transform:translateY(-50%);gap:3px}
+ .quick-pages button{width:clamp(39px,10.5vw,46px);height:44px;font:400 23px/1 Arial;position:relative}
+ .quick-pages button:before{content:'';position:absolute;inset:4px 2px;border-radius:30px;border:1px solid #edda9c66}
+ .quick-pages button:disabled{opacity:.42}
+ .edition span{font-size:23px}
+ .plate-title{bottom:11%;width:30%}
+}
+@media(max-width:355px){.ruler button{font-size:11px}}
+@media print{.leaf[hidden]{display:block}}
 </style></head>
 <body>
 <header><div class="wrap bar">
@@ -794,63 +901,232 @@ h1 em{display:block;font-size:.81em;white-space:nowrap;line-height:1.04}
 </div></div>
 <div class="key" aria-hidden="true"><span>Вычеты</span><span>Ставка</span><span>Продажа</span></div><div class="spin"><button aria-label="Повернуть влево">↶</button><svg viewBox="0 0 56 40" width="50" height="38" role="img" aria-label="Вращение модели" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m28 4 11 6-11 6-11-6 11-6Zm-11 6v12l11 6 11-6V10M28 16v12"/><path d="M12 18C-6 26 9 35 28 35s34-9 16-17M23 31l5 4-5 4"/></svg><button aria-label="Повернуть вправо">↷</button></div></div></div></section>
 
-<section class="wrap section split" id="program">
-<div><div class="eyebrow">12 модулей</div><h2>Программа <em>практикума</em></h2>
-<p>Каждую неделю вы решаете задачу на примере конкретного участка. Я показываю, как проверяю лот, а затем мы разбираем ваши расчёты и решения.</p>
-<div class="route"><a href="#municipal">01–08 <span>Муниципальные торги</span> ↓</a><a href="#bankruptcy">09–12 <span>Банкротные торги и рост стоимости</span> ↓</a></div>
-<a class="plain" href="#plans">Сравнить тарифы <i>↓</i></a></div>
-<div class="curriculum">
-<small id="municipal">Оба тарифа · Модули 1–8</small>
-<details open><summary>Подготовка к муниципальным торгам</summary>
+<section class="wrap section" id="program" aria-labelledby="book-title">
+<div class="book-head">
+<h2 id="book-title">Программа <em>практикума</em></h2>
+<button class="index-btn" aria-haspopup="dialog"><svg width="20" height="18" viewBox="0 0 20 18" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 3h3m3 0h14M0 9h3m3 0h14M0 15h3m3 0h14"/></svg>Все модули</button>
+</div>
+<p class="book-intro">Каждую неделю вы решаете задачу на примере конкретного участка. Я показываю, как проверяю лот, а затем мы разбираем ваши расчёты и решения.</p>
+<div class="journal" role="region" aria-label="12 модулей практикума">
+<div class="plate">
+<div class="edition" aria-hidden="true"><span>01</span> / 12</div>
+<svg class="atlas" viewBox="0 0 480 340" fill="none" stroke="#f3d9a0" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<defs>
+ <linearGradient id="turf" x2=".8" y2="1"><stop stop-color="#6d9566"/><stop offset="1" stop-color="#244f40"/></linearGradient>
+ <linearGradient id="brass" x2="1" y2=".6"><stop stop-color="#fff5c3"/><stop offset="1" stop-color="#d0a45f"/></linearGradient>
+ <pattern id="strata" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M1 0v6" stroke-width=".6" opacity=".55"/></pattern>
+ <pattern id="squares" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M0 25V0H25" stroke="#fffed9" opacity=".4" stroke-width=".8"/></pattern>
+ <g id="fir" stroke-width=".75">
+  <ellipse cx="9" cy="0" rx="14" ry="3" fill="#061c16" opacity=".45" stroke="none"/>
+  <path d="M0 0v-12"/><path d="M0-54L-8-28l4-2-8 15 6-2-9 12Q0 3 15-5L6-17l6 2-8-15 4 2Z" fill="#173f32"/>
+  <path d="M0-54V-4L-14-6l8-11-6 2 8-15-4 2Z" fill="#628761" stroke="none"/>
+  <path d="M0-45v41m-7-8 7 4 8-5m-14-8 6 4 6-4m-9-9 3 3 4-4" opacity=".62"/>
+ </g>
+ <g id="wood">
+  <use href="#fir" transform="translate(-28 -16) scale(.66)"/><use href="#fir" transform="translate(-12 -9) scale(.95)"/>
+  <use href="#fir" transform="translate(21 -6) scale(1.13)"/><use href="#fir" transform="translate(1 1) scale(.85)"/>
+  <use href="#fir" transform="translate(16 6) scale(.54)"/>
+ </g>
+ <g id="cottage" stroke-width="1.1">
+  <path d="M-52 0L17 33 83 2 11-27Z" fill="#0c251d" stroke="none" opacity=".6"/>
+  <path d="M-45 0v-36l18-20 27 43 2 37Z" fill="#e2c489"/>
+  <path d="M2 24v-37l55-28v37Z" fill="#416354"/>
+  <path d="M-49-33l22-28L5-12l-4 2-28-42-20 22Z" fill="#fff0bd"/>
+  <path d="M-27-61 30-89 63-41 5-12Z" fill="#193a32"/>
+  <path d="M-23-63 9-14m-25-52 32 48m-25-52 32 49m-25-52 32 48m-25-52 32 49m-25-52 32 49m-25-52 32 48m-25-52 32 49" stroke-width=".65"/>
+  <path d="M-39 3v-30l13-16 20 30v33Z" fill="#18392e"/>
+  <path d="M-26-42V9m-8-39V6m18-32v40m-23-40 33 17M10 19v-28l16-9v29m8-5v-28l16-9v29M18-14v29m24-41V2"/>
+ </g>
+ <g id="pin">
+  <ellipse rx="21" ry="9" fill="#d9b056" fill-opacity=".26"/><ellipse rx="6" ry="3" fill="#fff3ac"/>
+  <path d="M0-6Q-25-35-25-48a25 25 0 1 1 50 0Q25-35 0-6Z" fill="url(#brass)"/>
+  <circle cy="-48" r="10" fill="#284c34"/>
+ </g>
+ <g id="lots" transform="matrix(1 .5 -1 .5 240 182)">
+  <path d="M-75-75H75V75H-75ZM-75 0H75M0-75V75" fill="url(#squares)" stroke-width="2"/>
+ </g>
+ <g id="paperLot" transform="matrix(1 .5 -1 .5 240 182)">
+  <rect x="-66" y="-66" width="132" height="132" fill="#ffcf63" fill-opacity=".21" stroke="#ffe494" stroke-width="2.6"/>
+  <path d="M-80-66H80M-80 66H80M-66-80V80M66-80V80" stroke-dasharray="4 5"/>
+  <path d="M-66-66H66V66H-66Z" stroke-width="8" stroke-dasharray=".1 131.9" stroke="#fffad0"/>
+ </g>
+ <g id="loupe" stroke-width="3">
+  <path d="M36-1 75 37" stroke-width="13" stroke="url(#brass)"/>
+  <circle cy="-38" r="51" fill="#9ad7bd" fill-opacity=".22"/>
+  <circle cy="-38" r="46" stroke-width="1"/>
+  <path d="M-36-48q6-19 25-25" stroke="#fff7d1"/>
+ </g>
+ <g id="column">
+  <path d="M0 0l-19-9v-65l19 9Z" fill="#b69755"/><path d="M0 0l19-9v-65l-19 9Z" fill="#785b33"/>
+  <path d="M0-65l-19-9 19-9 19 9Z" fill="#ffefbc"/>
+ </g>
+ <g id="doc">
+  <rect x="-33" y="-105" width="78" height="94" rx="3" fill="#284b3c"/>
+  <rect x="-44" y="-95" width="79" height="97" rx="3" fill="#eedda9"/>
+  <path d="M-30-76H7M-30-63H21M-30-53H21M-30-43H3M-30-17h15" stroke="#486044" stroke-width="3"/>
+  <circle cx="23" cy="-14" r="20" fill="#1e483c"/><path d="M14-14l7 7 13-15" stroke-width="3"/>
+ </g>
+</defs>
+<g stroke-width=".7" opacity=".45" stroke-dasharray="5 6">
+ <path d="M7 166 294 310M186 310 473 166M7 198 350 26M130 26 473 198M240 10V329"/>
+ <ellipse cx="240" cy="182" rx="232" ry="124"/>
+</g>
+<g class="land-base">
+ <path d="M40 182 240 282 440 182v22L240 304 40 204Z" fill="#122d25"/>
+ <path d="M40 182 240 282 440 182v22L240 304 40 204Z" fill="url(#strata)" opacity=".6"/>
+ <path d="M40 190 240 290 440 190M240 282v22" opacity=".65"/>
+ <path d="M40 182 240 82 440 182 240 282Z" fill="url(#turf)"/>
+ <g transform="matrix(1 .5 -1 .5 240 182)">
+  <rect x="-100" y="-100" width="200" height="200" fill="url(#squares)"/>
+  <path d="M-100 87H100" stroke-width="13" opacity=".35"/><path d="M-100 87H100" stroke-dasharray="6 6"/>
+ </g>
+ <use href="#wood" x="231" y="106"/><use href="#wood" x="183" y="130"/><use href="#wood" x="132" y="155"/>
+ <use href="#wood" x="292" y="128"/><use href="#wood" x="348" y="155"/><use href="#wood" x="395" y="180"/>
+</g>
+<g class="sketch"><use href="#lots"/><path class="ink-line" d="M86 180l79-38 78 39-77 39Z" fill="#ffda774d"/><use class="build-up" href="#pin" x="166" y="180"/></g>
+<g class="sketch"><use href="#paperLot"/><use class="build-up" href="#doc" x="244" y="190"/></g>
+<g class="sketch"><use href="#paperLot"/><path d="M130 182l110-55 110 55-110 55Z" stroke-dasharray="4 4"/><use class="build-up" href="#cottage" x="234" y="183"/></g>
+<g class="sketch"><path class="ink-line" d="M90 204Q176 163 221 193T380 155M106 212Q176 175 221 205T396 163M122 220Q176 187 221 217T412 171"/><use href="#wood" x="150" y="182"/><use class="build-up" href="#loupe" x="226" y="190"/></g>
+<g class="sketch"><use href="#paperLot"/><g class="build-up"><use href="#column" transform="translate(175 195) scale(1 .48)"/><use href="#column" x="235" y="195"/><use href="#column" transform="translate(295 195) scale(1 1.48)"/></g><path class="ink-line" d="M155 140 319 32m-32 2 32-2-12 30"/></g>
+<g class="sketch"><use href="#lots"/><use class="build-up" href="#column" transform="translate(171 176) scale(1 .45)"/><use class="build-up" href="#column" x="217" y="199"/><use class="build-up" href="#column" transform="translate(263 222) scale(1 1.6)"/><path class="ink-line" d="M100 84H357M329 72l12 24m-12 0 12-24"/></g>
+<g class="sketch"><use href="#paperLot"/><use href="#cottage" x="198" y="185"/><use class="build-up" href="#doc" transform="translate(287 189) scale(.72)"/></g>
+<g class="sketch"><use href="#lots"/><use href="#pin" x="307" y="175"/><use class="build-up" href="#doc" transform="translate(205 210) scale(1.16)"/></g>
+<g class="sketch"><use href="#lots"/><use href="#cottage" transform="translate(234 151) scale(.54)"/><use href="#pin" transform="translate(168 184) scale(.65)"/><use class="build-up" href="#loupe" x="288" y="199"/></g>
+<g class="sketch"><use href="#paperLot"/><use href="#doc" x="210" y="172"/><path class="ink-line" d="M266 207l25 23 50-64"/></g>
+<g class="sketch"><use href="#lots"/><path d="M165 218l75-37 75 37-75 38Z" fill="#e29e6f99"/><use href="#cottage" transform="translate(233 151) scale(.62)"/><use class="build-up" href="#loupe" x="234" y="232"/></g>
+<g class="sketch"><path d="M110 182l98-49 130 65-98 49Z" stroke-dasharray="4 3"/><path class="ink-line" d="M208 133l51-26 130 65-51 26Z" fill="#f3c55e88"/><use class="build-up" href="#cottage" x="206" y="185"/><use href="#fir" x="312" y="158"/></g>
+<use href="#wood" x="89" y="186"/>
+</svg>
+
+<div class="quick-pages"><button aria-label="Листать назад">←</button><button aria-label="Листать вперёд">→</button></div>
+<div class="plate-title">Выход на торги</div>
+</div>
+<div class="paper">
+<div class="curriculum" aria-live="polite" aria-atomic="true">
+<div class="leaf" data-caption="Выход на торги">
+<small>Модуль 01 · Оба тарифа</small>
+<h3>Как выйти на первые торги?</h3>
 <p>Сравним виды и формы торгов, разберём основные законы и частые заблуждения новичков. Обсудим, когда участвовать как физическое лицо, ИП или от имени организации.</p>
 <p>Найдём первые лоты, выберем электронные площадки, получим и настроим усиленную квалифицированную электронную подпись.</p>
-<p class="skill"><b>Ваш результат</b>Вы зарегистрируетесь на нужных площадках и сможете самостоятельно найти торги по своим критериям.</p></details>
-<details><summary>Как читать карточку лота в ГИС «Торги»</summary>
+<p class="skill"><b>Ваш результат</b>Вы зарегистрируетесь на нужных площадках и сможете самостоятельно найти торги по своим критериям.</p>
+</div>
+<div class="leaf" data-caption="Карточка лота">
+<small>Модуль 02 · Оба тарифа</small>
+<h3>Что вы купите — землю или право аренды?</h3>
 <p>По извещению определим, что выставлено на торги — земля или право аренды. Разберём статусы процедуры, сроки подачи заявок и требования к документам для физлиц, ИП и организаций.</p>
 <p>Сравним варианты выкупа после аренды. Посмотрим по таблице региональных ставок, как место покупки влияет на будущие расходы.</p>
-<p class="skill"><b>Ваш результат</b>Сможете составить список документов и заранее увидеть условия, из-за которых от лота лучше отказаться.</p></details>
-<details><summary>Что разрешено строить на участке</summary>
+<p class="skill"><b>Ваш результат</b>Сможете составить список документов и заранее увидеть условия, из-за которых от лота лучше отказаться.</p>
+</div>
+<div class="leaf" data-caption="Правила застройки">
+<small>Модуль 03 · Оба тарифа</small>
+<h3>Можно ли здесь построить дом?</h3>
 <p>Сверим категорию земли, вид разрешённого использования и ограничения в выписке ЕГРН с картой НСПД. Откроем генплан, правила землепользования и застройки и градостроительный план участка.</p>
 <p>Разберём зоны с особыми условиями использования территории. Покажу, как искать нужные пункты в документах с помощью ИИ и проверять выводы по первоисточнику.</p>
-<p class="skill"><b>Ваш результат</b>Выясните, подходит ли участок под вашу задачу, какие препятствия можно устранить и какие делают проект невозможным.</p></details>
-<details><summary>Осмотр участка на месте и дистанционно</summary>
+<p class="skill"><b>Ваш результат</b>Выясните, подходит ли участок под вашу задачу, какие препятствия можно устранить и какие делают проект невозможным.</p>
+</div>
+<div class="leaf" data-caption="Осмотр земли">
+<small>Модуль 04 · Оба тарифа</small>
+<h3>Что не видно в документах?</h3>
 <p>Ещё до выезда проверим рельеф, уклон, овраги и подъездные пути. По картам выясним, есть ли поблизости свалки, производства или другие объекты, которые могут отпугнуть покупателя.</p>
 <p>Разберём, что проверить лично и какие фото и видео запросить, если участок находится в другом регионе.</p>
-<p class="skill"><b>Ваш результат</b>У вас останется чек-лист осмотра. Сможете заметить скрытые недостатки и учесть затраты на подготовку земли.</p></details>
-<details><summary>Практика отбора лотов и расчёта прибыли</summary>
+<p class="skill"><b>Ваш результат</b>У вас останется чек-лист осмотра. Сможете заметить скрытые недостатки и учесть затраты на подготовку земли.</p>
+</div>
+<div class="leaf" data-caption="Расчёт прибыли">
+<small>Модуль 05 · Оба тарифа</small>
+<h3>Сколько останется после продажи?</h3>
 <p>В прямом эфире откроем торговые площадки и сравним несколько участков с похожими предложениями на рынке. Обсудим, кто может купить каждый участок и как быстро он может продаться.</p>
 <p>В моей таблице анализа лотов посчитаем затраты и возможную прибыль. Проверим, что останется от неё, если покупатель попросит скидку.</p>
-<p class="skill"><b>Ваш результат</b>У вас останется таблица с расчётами. Вы сможете использовать её для новых лотов и отсеивать те, в которых расходы съедают прибыль.</p></details>
-<details><summary>Заявка, задаток и стратегия на аукционе</summary>
+<p class="skill"><b>Ваш результат</b>У вас останется таблица с расчётами. Вы сможете использовать её для новых лотов и отсеивать те, в которых расходы съедают прибыль.</p>
+</div>
+<div class="leaf" data-caption="Стратегия ставок">
+<small>Модуль 06 · Оба тарифа</small>
+<h3>Когда перестать повышать ставку?</h3>
 <p>Разберём, как внести и вернуть задаток, подать заявку от своего имени или представлять другого участника. Отдельно пройдём оформление лота при работе с клиентом.</p>
 <p>На примерах своих сделок покажу, как действую при конкуренции, когда прекращаю повышать ставку и что делаю после объявления результатов.</p>
-<p class="skill"><b>Ваш результат</b>Сможете подготовить заявку, определить предел ставки и спланировать действия при победе и при проигрыше.</p></details>
-<details><summary>Как выкупить землю из аренды</summary>
+<p class="skill"><b>Ваш результат</b>Сможете подготовить заявку, определить предел ставки и спланировать действия при победе и при проигрыше.</p>
+</div>
+<div class="leaf" data-caption="Выкуп из аренды">
+<small>Модуль 07 · Оба тарифа</small>
+<h3>Как стать собственником земли?</h3>
 <p>Сравним варианты выкупа со строительством дома и без него. Прочитаем договор аренды, разберём уведомление о начале строительства через Госуслуги и заявку в «Россети» на подключение электричества.</p>
 <p>Посмотрим, когда возможен льготный выкуп земли под домом, как обратиться в администрацию, заключить договор купли-продажи и выяснить, можно ли вернуть остаток арендной платы.</p>
-<p class="skill"><b>Ваш результат</b>Составите последовательный план выкупа и сможете оценить, сколько обойдётся переход от аренды к собственности.</p></details>
-<details><summary>Практика на муниципальных торгах</summary>
+<p class="skill"><b>Ваш результат</b>Составите последовательный план выкупа и сможете оценить, сколько обойдётся переход от аренды к собственности.</p>
+</div>
+<div class="leaf" data-caption="Торги с Эльвирой">
+<small>Модуль 08 · Оба тарифа</small>
+<h3>Как пройдут ваши первые торги?</h3>
 <p>Вместе пройдём все этапы торгов в прямом эфире. Можно взять учебный лот или один из участков, которые вы отобрали на предыдущих занятиях.</p>
 <p>Вы проверите условия, подготовите заявку и определите максимальную цену. Я буду рядом на каждом этапе, от первых действий на площадке до разбора итогового протокола.</p>
-<p class="skill"><b>Ваш результат</b>Пройдёте первую процедуру с моей поддержкой и сможете повторить её самостоятельно. На учебном лоте можно потренироваться без покупки земли.</p></details>
-<small id="bankruptcy">Продвинутый тариф · Модули 9–12</small>
-<details><summary>Банкротные торги и поиск объектов</summary>
+<p class="skill"><b>Ваш результат</b>Пройдёте первую процедуру с моей поддержкой и сможете повторить её самостоятельно. На учебном лоте можно потренироваться без покупки земли.</p>
+</div>
+<div class="leaf" data-caption="Поиск объектов">
+<small>Модуль 09 · Продвинутый тариф</small>
+<h3>Где искать землю на банкротных торгах?</h3>
 <p>Сравним покупку у собственника и продажу имущества должника. Изучим правила аукциона и публичного предложения, разберём, как найти условия продажи в сообщении о торгах.</p>
 <p>Пройдём регистрацию и аккредитацию на электронных площадках. Поищем землю на федеральных ресурсах, в агрегаторах и на специализированных сайтах. Найдём контакты организатора и составим запрос документов.</p>
-<p class="skill"><b>Ваш результат</b>Сможете искать лоты за пределами агрегаторов и запрашивать недостающие сведения напрямую у организатора.</p></details>
-<details><summary>От заявки до оформления земли</summary>
+<p class="skill"><b>Ваш результат</b>Сможете искать лоты за пределами агрегаторов и запрашивать недостающие сведения напрямую у организатора.</p>
+</div>
+<div class="leaf" data-caption="Оформление земли">
+<small>Модуль 10 · Продвинутый тариф</small>
+<h3>Что делать после победы?</h3>
 <p>Разберём, как выбрать момент подачи заявки на публичном предложении и определить предел цены на аукционе. Покажу свои стратегии участия и риски, которые новички часто упускают при проверке земли.</p>
 <p>Пройдём внесение задатка и подачу заявки. Для случая проигрыша разберём возврат денег. Для победы — договор, оформление права собственности и порядок работы с обременениями.</p>
-<p class="skill"><b>Ваш результат</b>Сможете выбрать стратегию под формат торгов и заранее проверить, какие действия и расходы потребуются после победы.</p></details>
-<details><summary>Практика анализа банкротных лотов</summary>
+<p class="skill"><b>Ваш результат</b>Сможете выбрать стратегию под формат торгов и заранее проверить, какие действия и расходы потребуются после победы.</p>
+</div>
+<div class="leaf" data-caption="Проверка рисков">
+<small>Модуль 11 · Продвинутый тариф</small>
+<h3>Оправдывает ли скидка риск?</h3>
 <p>В прямом эфире отберём несколько объектов, изучим документы и отметим риски каждого участка в авторской таблице. Проверим, какие сведения ещё нужно получить у организатора.</p>
 <p>Сопоставим цену покупки, возможные затраты на снятие обременений и ожидаемую цену продажи. Обсудим, в каких случаях даже большая скидка не оправдывает риск.</p>
-<p class="skill"><b>Ваш результат</b>По каждому разобранному лоту сможете обосновать решение — участвовать до определённой цены, запросить документы или отказаться.</p></details>
-<details><summary>Как повысить стоимость участка</summary>
+<p class="skill"><b>Ваш результат</b>По каждому разобранному лоту сможете обосновать решение — участвовать до определённой цены, запросить документы или отказаться.</p>
+</div>
+<div class="leaf" data-caption="Рост стоимости">
+<small>Модуль 12 · Продвинутый тариф</small>
+<h3>Как повысить стоимость земли?</h3>
 <p>На карте НСПД разберём, как подготовить схему участка. Рассмотрим перераспределение границ, присоединение соседней земли и межевание. Обсудим, когда изменение формы участка может сделать его удобнее для застройки.</p>
 <p>Проверим, какие виды разрешённого использования возможны для выбранной земли. Разберём, как подготовить документы для изменения вида использования и куда их подать.</p>
-<p class="skill"><b>Ваш результат</b>Сможете оценить потенциал участка ещё до покупки и выбрать, какие изменения стоит проработать, чтобы повысить его рыночную стоимость.</p></details>
-</div></section>
+<p class="skill"><b>Ваш результат</b>Сможете оценить потенциал участка ещё до покупки и выбрать, какие изменения стоит проработать, чтобы повысить его рыночную стоимость.</p>
+</div>
+</div>
+<div class="book-nav">
+<button class="page-back" aria-label="Предыдущий модуль">←</button>
+<button class="page-next"><span>Карточка лота</span> <i>→</i></button>
+<a class="btn compare" href="#plans" hidden>Сравнить тарифы <i>↓</i></a>
+</div>
+</div>
+</div>
+<div class="ruler" role="group" aria-label="Выбрать модуль"><button aria-label="01. Подготовка к муниципальным торгам" title="Подготовка к муниципальным торгам">01</button>
+<button aria-label="02. Как читать карточку лота в ГИС «Торги»" title="Как читать карточку лота в ГИС «Торги»">02</button>
+<button aria-label="03. Что разрешено строить на участке" title="Что разрешено строить на участке">03</button>
+<button aria-label="04. Осмотр участка на месте и дистанционно" title="Осмотр участка на месте и дистанционно">04</button>
+<button aria-label="05. Практика отбора лотов и расчёта прибыли" title="Практика отбора лотов и расчёта прибыли">05</button>
+<button aria-label="06. Заявка, задаток и стратегия на аукционе" title="Заявка, задаток и стратегия на аукционе">06</button>
+<button aria-label="07. Как выкупить землю из аренды" title="Как выкупить землю из аренды">07</button>
+<button aria-label="08. Практика на муниципальных торгах" title="Практика на муниципальных торгах">08</button>
+<button aria-label="09. Банкротные торги и поиск объектов" title="Банкротные торги и поиск объектов">09</button>
+<button aria-label="10. От заявки до оформления земли" title="От заявки до оформления земли">10</button>
+<button aria-label="11. Практика анализа банкротных лотов" title="Практика анализа банкротных лотов">11</button>
+<button aria-label="12. Как повысить стоимость участка" title="Как повысить стоимость участка">12</button>
+</div>
+<dialog id="contents" aria-labelledby="contents-title">
+<div class="contents-top"><h3 id="contents-title">Все модули</h3><button aria-label="Закрыть оглавление">×</button></div>
+<div class="index-list"><small id="municipal">Оба тарифа</small>
+<button><span>01</span>Подготовка к муниципальным торгам</button>
+<button><span>02</span>Как читать карточку лота в ГИС «Торги»</button>
+<button><span>03</span>Что разрешено строить на участке</button>
+<button><span>04</span>Осмотр участка на месте и дистанционно</button>
+<button><span>05</span>Практика отбора лотов и расчёта прибыли</button>
+<button><span>06</span>Заявка, задаток и стратегия на аукционе</button>
+<button><span>07</span>Как выкупить землю из аренды</button>
+<button><span>08</span>Практика на муниципальных торгах</button>
+<small id="bankruptcy">Продвинутый тариф</small>
+<button><span>09</span>Банкротные торги и поиск объектов</button>
+<button><span>10</span>От заявки до оформления земли</button>
+<button><span>11</span>Практика анализа банкротных лотов</button>
+<button><span>12</span>Как повысить стоимость участка</button>
+</div>
+</dialog>
+</section>
 <section class="wrap outcome" aria-labelledby="outcome-title">
 <div><div class="eyebrow">Итог практикума</div>
 <h2 id="outcome-title">Покупать землю <em>самостоятельно</em></h2></div>
@@ -974,7 +1250,7 @@ const reveal=new IntersectionObserver(entries=>{
   x.target.classList.add('appear');reveal.unobserve(x.target);
  }
 },{threshold:.1});
-all('h2,.plans>div,.audience,.roles>div,#author .section p,.portrait,.curriculum details').forEach(el=>reveal.observe(el));
+all('h2,.plans>div,.audience,.roles>div,#author .section p,.portrait').forEach(el=>reveal.observe(el));
 const caseObserver = new IntersectionObserver(([entry]) => {
  inView = entry.isIntersecting && entry.intersectionRatio >= .4;
  if(entry.isIntersecting) slides.classList.add('presented');
@@ -1109,6 +1385,75 @@ function refreshPrices(){
  if(remaining>0) setTimeout(refreshPrices,Math.min(remaining,86400000));
 }
 refreshPrices();
+
+// One module at a time, at the reader's pace.
+(()=>{
+ const journal=one('.journal'), pages=all('.leaf'), drawings=all('.atlas .sketch');
+ const index=one('#contents'), entries=all('.index-list button'), numbers=all('.ruler button');
+ const [backward,forward]=all('.quick-pages button');
+ const prev=one('.page-back'),next=one('.page-next'),compare=one('.compare');
+ let active=0, start=null;
+ const observer=new IntersectionObserver(([entry])=>{
+  if(entry.isIntersecting){journal.classList.add('seen');observer.disconnect()}
+ },{threshold:.12});
+ observer.observe(journal);
+ function show(i,reset=true){
+  if(i<0||i>=pages.length)return;
+  journal.style.setProperty('--from',i<active?'-18px':'18px');
+  active=i;
+  pages.forEach((page,j)=>{
+   page.hidden=i!==j;
+   drawings[j].classList.toggle('current',i===j);
+   for(const btn of [entries[j],numbers[j]]){
+    if(i===j)btn.setAttribute('aria-current','step');
+    else btn.removeAttribute('aria-current');
+   }
+  });
+  one('.edition span').textContent=String(i+1).padStart(2,'0');
+  one('.plate-title').textContent=pages[i].dataset.caption;
+  backward.disabled=prev.disabled=i===0;
+  forward.disabled=i===pages.length-1;
+  next.hidden=i===pages.length-1;
+  compare.hidden=!next.hidden;
+  if(!next.hidden)next.firstElementChild.textContent=pages[i+1].dataset.caption;
+  if(reset && journal.getBoundingClientRect().top<56){
+   journal.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});
+  }
+ }
+ backward.onclick=()=>show(active-1,false);
+ forward.onclick=()=>show(active+1,false);
+ prev.onclick=()=>show(active-1);
+ next.onclick=()=>show(active+1);
+ one('.index-btn').onclick=()=>{
+  index.showModal();
+  entries[active].focus({preventScroll:true});
+  index.scrollTop=Math.max(0,entries[active].offsetTop-index.clientHeight/2);
+ };
+ one('.contents-top button').onclick=()=>index.close();
+ index.onclick=e=>{
+  const r=index.getBoundingClientRect();
+  if(e.target===index&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))index.close();
+ };
+ entries.forEach((btn,i)=>btn.onclick=()=>{index.close();show(i)});
+ numbers.forEach((btn,i)=>btn.onclick=()=>show(i));
+ one('#program').addEventListener('keydown',e=>{
+  if(index.open||e.altKey||e.ctrlKey||e.metaKey||!['ArrowRight','ArrowLeft'].includes(e.key))return;
+  e.preventDefault();
+  show(active+(e.key==='ArrowRight'?1:-1));
+  numbers[active].focus({preventScroll:true});
+ });
+ journal.addEventListener('touchstart',e=>{
+  start=e.touches.length===1&&!e.target.closest('button,a')?e.touches[0]:null;
+ },{passive:true});
+ journal.addEventListener('touchcancel',()=>start=null);
+ journal.addEventListener('touchend',e=>{
+  if(!start)return;
+  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+  start=null;
+  if(Math.abs(dx)>50 && Math.abs(dx)>1.65*Math.abs(dy))show(active+(dx<0?1:-1));
+ },{passive:true});
+ show(0,false);
+})();
 
 // Orthographic projection. Each texture is created once, then reused.
 const surface=document.createElement('canvas'),ctx=surface.getContext('2d');
